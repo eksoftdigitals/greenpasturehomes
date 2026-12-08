@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@theme {
+  --color-g: #0b3b27;
+  --color-g2: #166542;
+  --color-g3: #10b981;
+  --color-mint: #d1fae5;
+  --color-sage: #e6f4ec;
+  --color-o: #f28c28;
+  --color-o2: #e07a14;
+  --color-cream: #f6f9f4;
+  --color-ink: #13221a;
+  --color-mut: #5c6b62;
+  --color-line: #dce7de;
+  --color-mist: #eaf3ec;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  line-height: 1.15;
+}
+
+::selection {
+  background: var(--color-g3);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-o);
+  outline-offset: 3px;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-dot-sage {
+  background-image: radial-gradient(rgba(22, 101, 66, 0.12) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
