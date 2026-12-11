@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, CheckCircle2, Sparkles, Video, MapPin, X } from "lucide-react";
-import { ESTATES } from "../data/estates.js";
-import { PHONE_RAW } from "../data/site.js";
+import useEstates from "../hooks/useEstates.js";
+import { EMAIL, PHONE_RAW } from "../data/site.js";
+import { saveEnquiry } from "../lib/supabase.js";
 import { useModals } from "./ModalContext.jsx";
 
 const TIMES = ["9:00am", "10:00am", "11:00am", "12:00pm", "1:00pm", "2:00pm", "3:00pm", "4:00pm"];
@@ -10,6 +11,7 @@ const field =
   "mt-1 w-full rounded-lg border border-line bg-cream/60 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-g2 focus:bg-white focus:ring-2 focus:ring-g3/25";
 
 export default function InspectionModal() {
+  const ESTATES = useEstates();
   const { inspectionOpen, inspectionEstate, closeInspection } = useModals();
   const [visitMode, setVisitMode] = useState("In-person site visit");
   const [sent, setSent] = useState(false);
@@ -17,10 +19,13 @@ export default function InspectionModal() {
   const today = new Date().toISOString().split("T")[0];
 
   useEffect(() => {
-    const matched = ESTATES.find((e) => e.slug === inspectionEstate);
-    setEstateVal(matched ? `${matched.name}, ${matched.location}` : "");
     setSent(false);
   }, [inspectionEstate, inspectionOpen]);
+
+  useEffect(() => {
+    const matched = ESTATES.find((e) => e.slug === inspectionEstate);
+    setEstateVal(matched ? `${matched.name}, ${matched.location}` : "");
+  }, [inspectionEstate, inspectionOpen, ESTATES]);
 
   useEffect(() => {
     if (!inspectionOpen) return;
@@ -33,6 +38,17 @@ export default function InspectionModal() {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(ev.target));
     const msg = `Site inspection request (${visitMode})\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nEstate: ${d.estate}\nDate: ${d.date} at ${d.time}\nNotes: ${d.notes || "None"}`;
+    saveEnquiry({
+      kind: "inspection_modal",
+      visit_mode: visitMode,
+      name: d.name,
+      phone: d.phone,
+      email: d.email,
+      estate: d.estate,
+      preferred_date: d.date,
+      preferred_time: d.time,
+      message: d.notes || "",
+    });
     window.open(`https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     setSent(true);
   };
@@ -59,7 +75,7 @@ export default function InspectionModal() {
             onClick={(e) => e.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-2xl bg-white shadow-2xl ring-1 ring-g/10"
           >
-            <div className="relative overflow-hidden bg-gradient-to-br from-g to-g2 px-6 py-6 text-white">
+            <div className="relative overflow-hidden bg-linear-to-br from-g to-g2 px-6 py-6 text-white">
               <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
               <button
                 onClick={closeInspection}
@@ -89,7 +105,11 @@ export default function InspectionModal() {
                 </motion.div>
                 <h3 className="mt-4 text-2xl text-g">Inspection request ready!</h3>
                 <p className="mt-2 text-sm text-mut">
-                  Your booking details opened in WhatsApp. Hit send there so our team can confirm your slot right away.
+                  Your booking details opened in WhatsApp. Hit send there so our team can confirm your slot right away, or email{" "}
+                  <a href={`mailto:${EMAIL}`} className="font-semibold text-g underline">
+                    {EMAIL}
+                  </a>
+                  .
                 </p>
                 <button
                   onClick={closeInspection}

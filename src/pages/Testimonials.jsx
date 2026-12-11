@@ -6,7 +6,7 @@ import { TESTIMONIALS } from "../data/site.js";
 export default function Testimonials() {
   return (
     <>
-      <PageHead badge="Client Stories" title="Client testimonials">
+      <PageHead badge="Client Stories" title="Client testimonials" hero="testimonials">
         For more than ten years, we have helped clients buy land and homes with confidence.
       </PageHead>
       <section className="mx-auto max-w-6xl px-5 py-16">

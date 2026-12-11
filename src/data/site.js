@@ -35,8 +35,28 @@ export const PROCESS_STEPS = [
   { step: "04", title: "Allocation & title", desc: "Receive your verified CofO/RofO documentation and start building or move in." },
 ];
 export const FAQS = [
-  { q: "Are the land titles verified?", a: "Yes. Our estates carry verifiable titles including Certificate of Occupancy (CofO), Right of Occupancy (RofO), and FCDA-approved building plans where applicable." },
-  { q: "Do you offer installment payment plans?", a: "Yes. You can start with an initial deposit (from 20% to 30%) and spread the balance across 3, 6, 12, or 18 months depending on the estate." },
-  { q: "Can I buy from the diaspora?", a: "Absolutely. We arrange live video site inspections, digital documentation review, and transparent milestone updates for clients in the UK, US, Europe, and beyond." },
-  { q: "How soon do I get allocated after payment?", a: "Upon completing the required threshold payment and documentation, physical plot allocation is scheduled promptly—and buy-and-build estates like Keystone allow immediate construction." },
+  {
+    q: "How do I start the home-buying process?",
+    a: "Start by assessing your finances and determining a budget that works for you. Greenpasture Homes guides buyers through every step—from selecting the right estate or plot to making an offer and finalizing payment plans.",
+  },
+  {
+    q: "What should I consider when choosing a location?",
+    a: "Location is key to comfort and investment value. Consider accessibility, security, infrastructure, amenities, and property appreciation potential. Our estates feature well-planned roads, modern infrastructure, and proximity to schools, markets, and business hubs.",
+  },
+  {
+    q: "How can I estimate my budget for buying a home?",
+    a: "Your budget should account for the property cost, development levies, and any additional fees. Flexible payment plans are available to make homeownership more accessible and aligned with your financial capacity.",
+  },
+  {
+    q: "What are the key steps in the payment or mortgage process?",
+    a: "Our team provides guidance on structured payment plans and can connect buyers to trusted financial institutions if needed. Once you choose a property, we help complete documentation, understand payment milestones, and ensure regulatory compliance.",
+  },
+  {
+    q: "How do I make an offer on a property?",
+    a: "Making an offer is straightforward: reach out to our sales team, select your preferred plot or house type, and we will guide you through the documentation, deposit, and confirmation procedures.",
+  },
+  {
+    q: "Why buy with Greenpasture Homes?",
+    a: "We combine quality construction, thoughtful layouts, modern infrastructure, and regulatory compliance (including verifiable CofO and RofO titles) with transparent processes and customer-focused support to deliver long-term investment value.",
+  },
 ];

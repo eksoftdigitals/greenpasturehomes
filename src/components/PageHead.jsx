@@ -1,8 +1,17 @@
 import { motion } from "framer-motion";
+import useHero from "../hooks/useHero.js";
 
-export default function PageHead({ title, badge, children }) {
+export default function PageHead({ title, badge, hero, children }) {
+  const heroUrl = useHero(hero);
+
   return (
-    <div className="relative overflow-hidden bg-gradient-to-br from-[#072719] via-g to-g2 px-5 py-16 text-white md:py-20">
+    <div className="relative overflow-hidden bg-linear-to-br from-[#072719] via-g to-g2 px-5 py-16 text-white md:py-20">
+      {heroUrl && (
+        <>
+          <img src={heroUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-linear-to-br from-[#072719]/90 via-g/80 to-g2/70" />
+        </>
+      )}
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-g3/20 blur-3xl" />
       <motion.div

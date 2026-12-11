@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Calculator, Calendar, ChevronDown, Compass, MapPin, Quote, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { ArrowRight, Calculator, Calendar, Check, ChevronDown, Compass, MapPin, Quote, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import EstateCard from "../components/EstateCard.jsx";
+import FloatingShapes from "../components/FloatingShapes.jsx";
 import { AnimatedCounter, FadeUp, StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { PaymentCalculatorWidget } from "../components/PaymentCalculatorModal.jsx";
 import { useModals } from "../components/ModalContext.jsx";
-import { ESTATES } from "../data/estates.js";
+import useEstates from "../hooks/useEstates.js";
 import { FAQS, PROCESS_STEPS, TESTIMONIALS } from "../data/site.js";
+import useHero from "../hooks/useHero.js";
 
 const WHY = [
   { icon: ShieldCheck, title: "Verified titles", desc: "Estates come with CofO and RofO, with approvals you can verify independently." },
@@ -18,13 +20,28 @@ const WHY = [
 export default function Home() {
   const { openInspection, openQuickView } = useModals();
   const [openFaq, setOpenFaq] = useState(0);
-  const featured = ESTATES[3]; // Keystone Estate
+  const ESTATES = useEstates();
+  const featured =
+    ESTATES.find((e) => e.featured) ??
+    ESTATES.find((e) => e.slug === "keystone") ??
+    ESTATES[0];
+  const plotSizes = featured?.kind === "plot" ? featured.options.map((o) => parseInt(o.size)).filter(Boolean) : [];
+  const sizeRange = plotSizes.length ? `${Math.min(...plotSizes)} – ${Math.max(...plotSizes)} sqm` : null;
+  const stateCount = new Set(ESTATES.map((e) => e.state)).size;
+  const hero = useHero("home");
 
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#062216] via-g to-g2 px-5 py-20 text-white md:py-28">
+      <section className="relative isolate overflow-hidden bg-linear-to-br from-[#062216] via-g to-g2 px-5 py-20 text-white md:py-28">
+        {hero && (
+          <>
+            <img src={hero} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-linear-to-br from-[#062216]/90 via-g/80 to-g2/65" />
+          </>
+        )}
         <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
+        <FloatingShapes variant="hero" />
         <motion.div
           animate={{ scale: [1, 1.08, 1], opacity: [0.22, 0.34, 0.22] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
@@ -55,7 +72,7 @@ export default function Home() {
               className="mt-5 text-5xl leading-[1.08] md:text-6xl lg:text-7xl"
             >
               Find your place.{" "}
-              <span className="bg-gradient-to-r from-mint to-g3 bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-mint to-g3 bg-clip-text text-transparent">
                 Build your future.
               </span>
             </motion.h1>
@@ -91,48 +108,52 @@ export default function Home() {
           </div>
 
           {/* Featured Glass Card */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.28 }}
-            className="hidden lg:col-span-5 lg:block"
-          >
-            <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md shadow-2xl">
-              <div className="flex items-center justify-between">
-                <span className="rounded-full bg-o px-3 py-1 text-xs font-bold text-white">Featured Estate</span>
-                <span className="text-xs font-semibold text-mint">Buy & Build</span>
-              </div>
-              <h2 className="mt-4 text-3xl text-white">{featured.name}</h2>
-              <p className="mt-1 flex items-center gap-1.5 text-sm text-mint">
-                <MapPin size={15} /> {featured.location}
-              </p>
-              <p className="mt-3 text-sm text-white/80">{featured.note}</p>
-              <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl bg-black/20 p-4">
-                <div>
-                  <p className="text-xs text-white/65">Starting from</p>
-                  <p className="font-serif text-2xl font-bold text-o">{featured.options[0].price}</p>
+          {featured && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="hidden lg:col-span-5 lg:block"
+            >
+              <div className="rounded-2xl border border-white/20 bg-white/10 p-6 backdrop-blur-md shadow-2xl">
+                <div className="flex items-center justify-between">
+                  <span className="rounded-full bg-o px-3 py-1 text-xs font-bold text-white">Featured Estate</span>
+                  <span className="text-xs font-semibold text-mint">{featured.kind === "plot" ? "Buy & Build" : "Ready units"}</span>
                 </div>
-                <div>
-                  <p className="text-xs text-white/65">Plot sizes</p>
-                  <p className="font-serif text-xl font-semibold text-white">250 – 500 sqm</p>
+                <h2 className="mt-4 text-3xl text-white">{featured.name}</h2>
+                <p className="mt-1 flex items-center gap-1.5 text-sm text-mint">
+                  <MapPin size={15} /> {featured.location}
+                </p>
+                <p className="mt-3 text-sm text-white/80">{featured.note ?? featured.tagline}</p>
+                <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl bg-black/20 p-4">
+                  <div>
+                    <p className="text-xs text-white/65">Starting from</p>
+                    <p className="font-serif text-2xl font-bold text-o">{featured.options[0].price}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-white/65">{sizeRange ? "Plot sizes" : "Options"}</p>
+                    <p className="font-serif text-xl font-semibold text-white">
+                      {sizeRange ?? `${featured.options.length} unit types`}
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-5 flex gap-2.5">
+                  <button
+                    onClick={() => openQuickView(featured)}
+                    className="flex-1 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-g transition hover:bg-mint"
+                  >
+                    Quick preview
+                  </button>
+                  <button
+                    onClick={() => openInspection(featured.slug)}
+                    className="flex-1 rounded-lg bg-g3 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-g2"
+                  >
+                    Book visit
+                  </button>
                 </div>
               </div>
-              <div className="mt-5 flex gap-2.5">
-                <button
-                  onClick={() => openQuickView(featured)}
-                  className="flex-1 rounded-lg bg-white px-4 py-2.5 text-xs font-bold text-g transition hover:bg-mint"
-                >
-                  Quick preview
-                </button>
-                <button
-                  onClick={() => openInspection(featured.slug)}
-                  className="flex-1 rounded-lg bg-g3 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-g2"
-                >
-                  Book visit
-                </button>
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          )}
         </div>
       </section>
 
@@ -147,9 +168,11 @@ export default function Home() {
           </FadeUp>
           <FadeUp delay={0.07}>
             <p className="font-serif text-3xl font-semibold text-g">
-              <AnimatedCounter to={8} />
+              <AnimatedCounter to={ESTATES.length} />
             </p>
-            <p className="mt-1 text-sm text-mut">Estates across two states</p>
+            <p className="mt-1 text-sm text-mut">
+              Estates across {stateCount === 1 ? "one state" : stateCount === 2 ? "two states" : `${stateCount} states`}
+            </p>
           </FadeUp>
           <FadeUp delay={0.14}>
             <p className="font-serif text-3xl font-semibold text-g">
@@ -164,8 +187,60 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Estates */}
+      {/* About */}
       <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="grid gap-8 md:gap-12 lg:gap-16 md:grid-cols-2 items-center">
+          <FadeUp>
+            <div className="group relative pb-5 pr-3 sm:pr-6">
+              <div className="pointer-events-none absolute -bottom-2 left-4 right-8 top-4 rounded-2xl bg-linear-to-br from-mint to-sage ring-1 ring-g3/20" />
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl shadow-2xl ring-1 ring-line">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85"
+                  alt="Contemporary luxury home surrounded by greenery"
+                  loading="lazy"
+                  decoding="async"
+                  className="block h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-[#062216]/65 via-transparent to-black/10" />
+                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-g shadow-sm backdrop-blur-sm">
+                  <Sparkles size={13} className="text-o" /> Abuja & Ogun Estates
+                </span>
+              </div>
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.45, delay: 0.2 }}
+                className="absolute bottom-0 right-0 max-w-60 rounded-xl border border-white/15 bg-linear-to-br from-g to-g2 p-4 shadow-2xl"
+              >
+                <strong className="font-serif text-xl text-o">Your next chapter</strong>
+                <span className="mt-1 block text-xs leading-relaxed text-white/90">
+                  Begins with the right place.
+                </span>
+              </motion.div>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.1}>
+            <span className="text-xs font-bold uppercase tracking-wider text-g2">Welcome to Greenpasture Homes</span>
+            <h2 className="mt-1 text-3xl text-g md:text-4xl">More than property. A place for possibility.</h2>
+            <p className="mt-4 text-mut">At Greenpasture Homes, we believe a home or property is more than a transaction. It is a foundation for family, opportunity, security and long-term growth.</p>
+            <p className="mt-4 text-mut">We are committed to helping individuals, families and investors explore property opportunities with clarity, care and confidence.</p>
+            <ul className="mt-6 space-y-2.5 text-mut">
+              <li className="flex items-start gap-3"><Check className="text-o shrink-0 mt-0.75" size={18} /> Thoughtful property recommendations</li>
+              <li className="flex items-start gap-3"><Check className="text-o shrink-0 mt-0.75" size={18} /> Clear information throughout your journey</li>
+              <li className="flex items-start gap-3"><Check className="text-o shrink-0 mt-0.75" size={18} /> Personalised support from enquiry to inspection</li>
+            </ul>
+            <Link to="/about" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-g3 px-7 py-3.5 font-bold text-white shadow-lg shadow-o/25 transition hover:bg-o2">
+              Get to Know Us <ArrowRight size={16} />
+            </Link>
+          </FadeUp>
+        </div>
+      </section>
+
+      {/* Estates */}
+      <section className="relative overflow-hidden">
+        <FloatingShapes variant="light" />
+        <div className="relative mx-auto max-w-6xl px-5 py-20">
         <FadeUp className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-g2">Verified Properties</span>
@@ -182,6 +257,7 @@ export default function Home() {
             </StaggerItem>
           ))}
         </StaggerGrid>
+        </div>
       </section>
 
       {/* Interactive Payment Calculator */}
@@ -242,6 +318,57 @@ export default function Home() {
               </StaggerItem>
             ))}
           </StaggerGrid>
+        </div>
+      </section>
+
+      {/* Our Experience & Commitment */}
+      <section className="mx-auto max-w-6xl px-5 py-20">
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          <FadeUp className="lg:col-span-7">
+            <span className="text-xs font-bold uppercase tracking-wider text-g2">Proven Track Record</span>
+            <h2 className="mt-1 text-3xl text-g md:text-4xl">Our Experience</h2>
+            <p className="mt-4 text-mut">
+              Built on years of hands-on real estate development experience, Greenpasture Homes understands what truly matters to homeowners and investors: quality, trust, value, and timely delivery. Our expertise covers the development of well-planned residential estates and investment-ready properties in strategic locations within Abuja, designed to meet modern living standards.
+            </p>
+            <p className="mt-4 text-mut">
+              Backed by a diverse and highly skilled team of professionals, engineers, and project managers, we work with clients and investors from different backgrounds, offering clarity, transparency, and a deep understanding of their unique needs every step of the way.
+            </p>
+
+            <div className="mt-7 rounded-2xl border-l-4 border-g3 bg-sage/75 p-6 ring-1 ring-line">
+              <h3 className="text-xl text-g">Our Commitment</h3>
+              <p className="mt-2 text-sm text-ink/85">
+                At Greenpasture Homes, we value transparency, responsiveness, and trust. Every enquiry is treated with the attention and respect it deserves.
+              </p>
+            </div>
+          </FadeUp>
+
+          <FadeUp delay={0.12} className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-[#072719] via-g to-g2 p-8 text-white shadow-2xl">
+              <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
+              <div className="relative">
+                <Quote size={34} className="text-o" />
+                <blockquote className="mt-4 font-serif text-2xl leading-snug text-white md:text-3xl">
+                  “Excellence isn’t just our standard—it’s where we begin.”
+                </blockquote>
+                <div className="mt-6 flex items-center gap-4 border-t border-white/15 pt-5">
+                  <img
+                    src="/OLUWALE-OLOYEDE-683x1024.jpg"
+                    alt="Oluwale Oloyede, Founder & CEO"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-14 w-14 rounded-full object-cover object-top ring-2 ring-o"
+                  />
+                  <div>
+                    <p className="font-serif text-lg font-semibold text-white">Oluwale Oloyede</p>
+                    <p className="text-xs font-medium text-mint">Founder & CEO</p>
+                  </div>
+                </div>
+                <p className="mt-6 rounded-xl bg-white/10 px-4 py-3 text-center text-xs font-semibold tracking-wide text-mint backdrop-blur-sm">
+                  Greenpasture Homes · Building with Purpose. Delivering with Integrity.
+                </p>
+              </div>
+            </div>
+          </FadeUp>
         </div>
       </section>
 
@@ -316,8 +443,9 @@ export default function Home() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#072719] via-g to-g2 px-5 py-20 text-center text-white">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#072719] via-g to-g2 px-5 py-20 text-center text-white">
         <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-35" />
+        <FloatingShapes variant="dark" />
         <FadeUp className="relative mx-auto max-w-2xl">
           <h2 className="text-3xl md:text-5xl">See the land for yourself.</h2>
           <p className="mx-auto mt-4 max-w-lg text-white/80">

@@ -36,7 +36,7 @@ export default function EstateQuickViewModal() {
             onClick={(ev) => ev.stopPropagation()}
             className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl ring-1 ring-g/10"
           >
-            <div className="relative overflow-hidden bg-gradient-to-br from-[#082c1d] via-g to-g2 px-6 py-7 text-white">
+            <div className="relative overflow-hidden bg-linear-to-br from-[#082c1d] via-g to-g2 px-6 py-7 text-white">
               <div className="bg-grid-pattern pointer-events-none absolute inset-0 opacity-40" />
               <button
                 onClick={closeQuickView}

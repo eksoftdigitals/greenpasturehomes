@@ -11,7 +11,7 @@ export default function Services() {
 
   return (
     <>
-      <PageHead badge="End-to-End Real Estate" title="Our services">
+      <PageHead badge="End-to-End Real Estate" title="Our services" hero="services">
         For individuals, groups and corporate organisations.
       </PageHead>
 
@@ -35,7 +35,7 @@ export default function Services() {
           })}
         </StaggerGrid>
 
-        <FadeUp className="mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-g to-g2 p-8 text-white md:flex-row">
+        <FadeUp className="mt-14 flex flex-col items-center justify-between gap-6 rounded-2xl bg-linear-to-r from-g to-g2 p-8 text-white md:flex-row">
           <div>
             <h2 className="text-2xl md:text-3xl">Ready to discuss a project or estate?</h2>
             <p className="mt-1 text-white/80">Schedule a consultation or site visit with our team.</p>

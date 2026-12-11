@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calculator, MessageCircle, X } from "lucide-react";
-import { ESTATES } from "../data/estates.js";
+import useEstates from "../hooks/useEstates.js";
 import { PHONE_RAW } from "../data/site.js";
 import { useModals } from "./ModalContext.jsx";
 
@@ -15,8 +15,8 @@ const formatNaira = (amount) =>
   "₦" + Math.round(amount).toLocaleString("en-NG");
 
 export function PaymentCalculatorWidget({ initialEstate = null }) {
-  const [slug, setSlug] = useState(initialEstate?.slug || ESTATES[0].slug);
-  const estate = ESTATES.find((e) => e.slug === slug) || ESTATES[0];
+  const ESTATES = useEstates();
+  const [slug, setSlug] = useState(initialEstate?.slug || ESTATES[0]?.slug);
   const [optIdx, setOptIdx] = useState(0);
   const [depositPct, setDepositPct] = useState(30);
   const [months, setMonths] = useState(12);
@@ -27,6 +27,9 @@ export function PaymentCalculatorWidget({ initialEstate = null }) {
       setOptIdx(0);
     }
   }, [initialEstate]);
+
+  const estate = ESTATES.find((e) => e.slug === slug) || ESTATES[0];
+  if (!estate) return null;
 
   const option = estate.options[optIdx] || estate.options[0];
   const total = parsePrice(option.price);
@@ -48,7 +51,7 @@ export function PaymentCalculatorWidget({ initialEstate = null }) {
             1. Select Estate
           </label>
           <select
-            value={slug}
+            value={estate.slug}
             onChange={(e) => {
               setSlug(e.target.value);
               setOptIdx(0);
@@ -73,7 +76,7 @@ export function PaymentCalculatorWidget({ initialEstate = null }) {
             className="mt-1.5 w-full rounded-lg border border-line bg-cream/60 px-3.5 py-2.5 text-sm font-medium text-ink outline-none focus:border-g2 focus:bg-white focus:ring-2 focus:ring-g3/25"
           >
             {estate.options.map((o, idx) => (
-              <option key={o.type + o.price} value={idx}>
+              <option key={`${o.size ?? ""}-${o.type}-${o.price}`} value={idx}>
                 {o.size ? `${o.size} — ` : ""}
                 {o.type} ({o.price})
               </option>
@@ -131,7 +134,7 @@ export function PaymentCalculatorWidget({ initialEstate = null }) {
         )}
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl bg-gradient-to-br from-g to-g2 p-6 text-white shadow-inner">
+      <div className="flex flex-col justify-between rounded-xl bg-linear-to-br from-g to-g2 p-6 text-white shadow-inner">
         <div>
           <p className="text-xs font-semibold uppercase tracking-wider text-mint">
             Estimated Breakdown

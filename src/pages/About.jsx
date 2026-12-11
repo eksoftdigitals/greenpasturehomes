@@ -1,3 +1,4 @@
+import { Quote } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
 import { FadeUp, StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { VALUES, LEADERS } from "../data/site.js";
@@ -5,8 +6,8 @@ import { VALUES, LEADERS } from "../data/site.js";
 export default function About() {
   return (
     <>
-      <PageHead badge="Since 2013" title="About Greenpasture Homes">
-        Your trusted partner in real estate across Abuja and Ogun State.
+      <PageHead badge="Since 2013" title="About Greenpasture Homes" hero="about">
+        Building with Purpose. Delivering with Integrity.
       </PageHead>
       <section className="mx-auto max-w-4xl px-5 py-16">
         <FadeUp>
@@ -19,9 +20,29 @@ export default function About() {
           </p>
         </FadeUp>
 
+        <FadeUp delay={0.08} className="mt-14">
+          <h2 className="text-3xl text-g">Our experience</h2>
+          <p className="mt-4 text-mut">
+            Built on years of hands-on real estate development experience, Greenpasture Homes understands what truly matters to homeowners and investors: quality, trust, value, and timely delivery. Our expertise covers the development of well-planned residential estates and investment-ready properties in strategic locations within Abuja, designed to meet modern living standards.
+          </p>
+          <p className="mt-4 text-mut">
+            Backed by a diverse and highly skilled team of professionals, engineers, and project managers, we work with clients and investors from different backgrounds, offering clarity, transparency, and a deep understanding of their unique needs every step of the way.
+          </p>
+
+          <blockquote className="mt-8 rounded-2xl bg-linear-to-br from-[#072719] via-g to-g2 p-7 text-white shadow-lg">
+            <Quote size={26} className="text-o" />
+            <p className="mt-3 font-serif text-2xl leading-snug">
+              “Excellence isn’t just our standard—it’s where we begin.”
+            </p>
+            <footer className="mt-3 text-sm font-semibold text-mint">
+              — Oluwale Oloyede, Founder & CEO
+            </footer>
+          </blockquote>
+        </FadeUp>
+
         <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2">
           <StaggerItem>
-            <div className="h-full rounded-2xl bg-gradient-to-br from-g to-g2 p-7 text-white shadow-lg">
+            <div className="h-full rounded-2xl bg-linear-to-br from-g to-g2 p-7 text-white shadow-lg">
               <h3 className="text-2xl text-mint">Our vision</h3>
               <p className="mt-3 text-white/85">
                 To ensure that houses and housing services are available, affordable and accessible to everyone at all times.
@@ -29,7 +50,7 @@ export default function About() {
             </div>
           </StaggerItem>
           <StaggerItem>
-            <div className="h-full rounded-2xl bg-gradient-to-br from-g2 to-g p-7 text-white shadow-lg">
+            <div className="h-full rounded-2xl bg-linear-to-br from-g2 to-g p-7 text-white shadow-lg">
               <h3 className="text-2xl text-mint">Our mission</h3>
               <p className="mt-3 text-white/85">
                 To establish a reliable and trustworthy real estate development company that partners with individuals, groups and corporate organisations to make their housing dreams come true.
@@ -37,6 +58,13 @@ export default function About() {
             </div>
           </StaggerItem>
         </StaggerGrid>
+
+        <FadeUp className="mt-16 rounded-2xl border-l-4 border-g3 bg-sage/80 p-7 ring-1 ring-line">
+          <h2 className="text-2xl text-g">Our commitment</h2>
+          <p className="mt-2 text-ink/85">
+            At Greenpasture Homes, we value transparency, responsiveness, and trust. Every enquiry is treated with the attention and respect it deserves.
+          </p>
+        </FadeUp>
 
         <FadeUp className="mt-16">
           <h2 className="text-3xl text-g">Our core values</h2>
@@ -62,6 +90,8 @@ export default function About() {
                   <img
                     src={img}
                     alt={`${n} — ${r}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

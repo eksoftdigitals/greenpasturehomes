@@ -1,2 +1,28 @@
+# Dependencies & build output
+/node_modules
 /dist
+dist-ssr
+.vite
+*.local
+
+# Environment variables (Supabase keys, etc.)
+.env
+.env.*
+!.env.example
+
+# Project-specific ignores
 /README.md
+/gallery-upload
+/src/assets
+
+# Logs
+logs
+*.log
+
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db

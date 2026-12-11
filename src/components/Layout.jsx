@@ -10,7 +10,8 @@ const NAV = [
   ["/about", "About"],
   ["/estates", "Estates"],
   ["/services", "Services"],
-  ["/testimonials", "Testimonials"],
+  // ["/gallery", "Gallery"],
+  ["/news", "Blog"],
   ["/contact", "Contact"],
 ];
 
@@ -38,7 +39,7 @@ export default function Layout() {
     <>
       <motion.div
         style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-gradient-to-r from-g3 via-g2 to-o"
+        className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-linear-to-r from-g3 via-g2 to-o"
       />
 
       <header className="sticky top-0 z-30 border-b border-line/80 bg-cream/90 backdrop-blur-md">
@@ -214,9 +215,16 @@ export default function Layout() {
             </p>
           </div>
         </div>
-        <p className="relative mx-auto mt-12 max-w-6xl border-t border-white/15 pt-5 text-xs text-white/60">
-          © {new Date().getFullYear()} Greenpasture Homes. RC: 1138175. Registered with CAC & REDAN.
-        </p>
+        <div className="relative mx-auto mt-10 flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/15 pt-5 text-xs">
+          <span>© {new Date().getFullYear()} Greenpasture Homes. RC: 1138175.</span>
+          <span className="flex flex-wrap gap-5">
+            <Link to="/gallery" className="hover:text-o">Gallery</Link>
+            <Link to="/testimonials" className="hover:text-o">Testimonials</Link>
+            <Link to="/news" className="hover:text-o">News</Link>
+            <Link to="/privacy-policy" className="hover:text-o">Privacy policy</Link>
+          </span>
+          <span className="font-semibold text-mint/85">Building with Purpose. Delivering with Integrity.</span>
+        </div>
       </footer>
 
       <div className="fixed bottom-5 right-5 z-30 flex flex-col items-end gap-2.5">
@@ -241,11 +249,11 @@ export default function Layout() {
           rel="noreferrer"
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
-          className="relative flex items-center gap-2 rounded-full bg-gradient-to-r from-[#17a35b] to-[#10b981] px-5 py-3 font-bold text-white shadow-xl shadow-g3/30"
+          className="relative flex items-center gap-2 rounded-full bg-linear-to-r from-[#17a35b] to-g3 px-5 py-3 font-bold text-white shadow-xl shadow-g3/30"
         >
           <span className="absolute -inset-0.5 -z-10 animate-ping rounded-full bg-g3/35" style={{ animationDuration: "2.8s" }} />
           <MessageCircle size={20} />
-          <span>WhatsApp</span>
+          <span>Chat</span>
         </motion.a>
       </div>
     </>
