@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeftRight, ArrowRight, Calendar, LayoutGrid, PlayCircle, Search, SlidersHorizontal, X } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import EstateCard from "../components/EstateCard.jsx";
 import { FadeUp } from "../components/Motion.jsx";
 import { useModals } from "../components/ModalContext.jsx";
@@ -36,6 +37,10 @@ export default function Estates() {
 
   return (
     <>
+      <SeoHead
+        title="Estates"
+        description="Explore verified plots and ready housing units in Karshi, Ketti-Kabusa, Apo Tafyi, Wasa (Abuja) and Ofada-Owode (Ogun State)."
+      />
       <PageHead badge={`${ESTATES.length} Active Estates`} hero="estates" title="Our estates">
         Choose an estate, preview plots or ready units, compare options, or book a visit.
       </PageHead>

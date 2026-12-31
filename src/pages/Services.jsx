@@ -1,5 +1,6 @@
 import { Building2, Calendar, Compass, FileCheck, HardHat, Home as HomeIcon, KeyRound, Map } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { FadeUp, StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { useModals } from "../components/ModalContext.jsx";
 import { SERVICES } from "../data/site.js";
@@ -11,6 +12,10 @@ export default function Services() {
 
   return (
     <>
+      <SeoHead
+        title="Our Services"
+        description="Real estate development, architectural design, construction, consultancy, property management, and site & services."
+      />
       <PageHead badge="End-to-End Real Estate" title="Our services" hero="services">
         For individuals, groups and corporate organisations.
       </PageHead>

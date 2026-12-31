@@ -1,4 +1,5 @@
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { FadeUp } from "../components/Motion.jsx";
 import { EMAIL, HEAD_OFFICE, PHONE, PHONE_RAW } from "../data/site.js";
 
@@ -67,6 +68,10 @@ const SECTIONS = [
 export default function Privacy() {
   return (
     <>
+      <SeoHead
+        title="Privacy Policy"
+        description="How Greenpasture Homes collects, uses, and protects your information across our website and enquiry forms."
+      />
       <PageHead badge="Legal & Trust" title="Privacy policy" hero="privacy">
         Your privacy. Respected. Protected.
       </PageHead>

@@ -1,9 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
-import { ArrowUp, Calculator, Calendar, Menu, MessageCircle, X } from "lucide-react";
+import { ArrowUp, Calculator, Calendar, Heart, Menu, MessageCircle, X } from "lucide-react";
 import { PHONE, PHONE_RAW, EMAIL, HEAD_OFFICE, BRANCH_OFFICE, SOCIALS } from "../data/site.js";
 import { useModals } from "./ModalContext.jsx";
+import { useFavorites } from "./FavoritesContext.jsx";
+import { trackEvent } from "../lib/analytics.js";
+import AlertSignup from "./AlertSignup.jsx";
+import InstallAppButton from "./InstallAppButton.jsx";
 
 const NAV = [
   ["/", "Home"],
@@ -20,6 +24,7 @@ export default function Layout() {
   const [showTop, setShowTop] = useState(false);
   const { pathname } = useLocation();
   const { openInspection, openCalculator } = useModals();
+  const { favorites, openShortlist } = useFavorites();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 });
@@ -77,6 +82,17 @@ export default function Layout() {
           </nav>
 
           <div className="hidden items-center gap-2.5 md:flex">
+            {favorites.length > 0 && (
+              <button
+                onClick={openShortlist}
+                className="relative flex items-center gap-1.5 rounded-lg bg-mint px-3 py-2.5 text-xs font-bold text-g transition hover:bg-g3/20"
+                title="View saved estates"
+                aria-label={`Saved estates (${favorites.length})`}
+              >
+                <Heart size={15} className="fill-o text-o" />
+                <span>{favorites.length}</span>
+              </button>
+            )}
             <button
               onClick={() => openCalculator()}
               className="flex items-center gap-1.5 rounded-lg bg-sage px-3.5 py-2.5 text-xs font-bold text-g transition hover:bg-mint"
@@ -124,6 +140,17 @@ export default function Layout() {
                   </NavLink>
                 ))}
                 <div className="mt-2 grid grid-cols-2 gap-2">
+                  {favorites.length > 0 && (
+                    <button
+                      onClick={() => {
+                        setOpen(false);
+                        openShortlist();
+                      }}
+                      className="col-span-2 flex items-center justify-center gap-1.5 rounded-lg bg-mint px-4 py-2.5 text-xs font-bold text-g"
+                    >
+                      <Heart size={14} className="fill-o text-o" /> Saved estates ({favorites.length})
+                    </button>
+                  )}
                   <button
                     onClick={() => {
                       setOpen(false);
@@ -181,7 +208,9 @@ export default function Layout() {
               >
                 Payment calculator
               </button>
+              <InstallAppButton />
             </div>
+            <AlertSignup variant="footer" source="footer" />
           </div>
 
           <div>
@@ -247,6 +276,7 @@ export default function Layout() {
           href={`https://wa.me/${PHONE_RAW}`}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackEvent("whatsapp_click", { source: "floating_button" })}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.96 }}
           className="relative flex items-center gap-2 rounded-full bg-linear-to-r from-[#17a35b] to-g3 px-5 py-3 font-bold text-white shadow-xl shadow-g3/30"

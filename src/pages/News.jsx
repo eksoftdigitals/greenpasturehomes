@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
+import AlertSignup from "../components/AlertSignup.jsx";
 import { supabase, blogImageUrl } from "../lib/supabase.js";
 
 const fmt = (d) => new Date(d).toLocaleDateString("en-NG", { year: "numeric", month: "long", day: "numeric" });
@@ -30,6 +32,10 @@ export default function News() {
 
   return (
     <>
+      <SeoHead
+        title="News & Blog"
+        description="Project updates, press coverage, and real estate investment advice from Greenpasture Homes."
+      />
       <PageHead title="News and events" hero="news">Project updates, press coverage and advice for buyers and investors.</PageHead>
       <section className="mx-auto max-w-6xl px-5 py-14">
         {status === "loading" && (
@@ -107,6 +113,7 @@ export default function News() {
             </div>
           </>
         )}
+        <AlertSignup variant="card" source="news_page" />
       </section>
     </>
   );

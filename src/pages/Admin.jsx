@@ -4,6 +4,10 @@ import { Bold, Heading2, Heading3, ImagePlus, Italic, Link2, List, LogOut, Penci
 import { supabase, blogImageUrl } from "../lib/supabase.js";
 import { md } from "./NewsPost.jsx";
 import AdminEstates from "./AdminEstates.jsx";
+import AdminEnquiries from "./AdminEnquiries.jsx";
+import AdminGallery from "./AdminGallery.jsx";
+import AdminPromos from "./AdminPromos.jsx";
+import AdminSubscribers from "./AdminSubscribers.jsx";
 
 const field = "w-full rounded-md border border-line bg-white px-3.5 py-3 outline-none focus:border-g2 focus:ring-2 focus:ring-g2/20";
 const btn = "inline-flex items-center gap-2 rounded-md bg-g px-5 py-2.5 font-bold text-white transition hover:bg-g2 disabled:opacity-60";
@@ -101,9 +105,16 @@ function Dashboard() {
   return (
     <>
       <div className="border-b border-line bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-5 pt-4">
-          <div className="flex gap-2">
-            {[["posts", "Posts"], ["estates", "Estates"]].map(([k, l]) => (
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-5 pt-4">
+          <div className="flex flex-wrap gap-2">
+            {[
+              ["posts", "Posts"],
+              ["estates", "Estates"],
+              ["gallery", "Gallery"],
+              ["enquiries", "Enquiries"],
+              ["subscribers", "Subscribers"],
+              ["promos", "Promos"],
+            ].map(([k, l]) => (
               <button key={k} onClick={() => setTab(k)} className={`rounded-t-md px-5 py-2 font-semibold ${tab === k ? "bg-g text-white" : "text-g hover:bg-mist"}`}>{l}</button>
             ))}
           </div>
@@ -115,7 +126,12 @@ function Dashboard() {
           </button>
         </div>
       </div>
-      {tab === "posts" ? <Posts /> : <AdminEstates />}
+      {tab === "posts" && <Posts />}
+      {tab === "estates" && <AdminEstates />}
+      {tab === "gallery" && <AdminGallery />}
+      {tab === "enquiries" && <AdminEnquiries />}
+      {tab === "subscribers" && <AdminSubscribers />}
+      {tab === "promos" && <AdminPromos />}
     </>
   );
 }

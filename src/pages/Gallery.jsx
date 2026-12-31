@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { supabase, imageUrl } from "../lib/supabase.js";
 
 const CATEGORIES = ["Access Estate", "Green City Estate", "Estate Overview", "Gateway Estate"];
@@ -60,6 +61,10 @@ export default function Gallery() {
 
   return (
     <>
+      <SeoHead
+        title="Gallery"
+        description="Photos of Greenpasture Homes estates, site progress, and developments across Abuja and Ogun State."
+      />
       <PageHead title="Gallery" hero="gallery">
         Our estates, site progress and events.
       </PageHead>

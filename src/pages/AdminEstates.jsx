@@ -85,6 +85,7 @@ function Editor({ estate, onDone }) {
     title: estate.title ?? "",
     landmarks: (estate.landmarks ?? []).join("\n"),
     map_query: estate.map_query ?? "",
+    video_url: estate.video_url ?? "",
     tagline: estate.tagline ?? "",
     note: estate.note ?? "",
     options: estate.options?.length ? estate.options : [{ size: "", type: "", price: "" }],
@@ -130,6 +131,7 @@ function Editor({ estate, onDone }) {
       title: f.title.trim() || null,
       landmarks: f.landmarks.split("\n").map((s) => s.trim()).filter(Boolean),
       map_query: f.map_query.trim() || null,
+      video_url: f.video_url.trim() || null,
       state: f.state.trim() || "Abuja",
       kind: f.kind,
       tagline: f.tagline.trim(),
@@ -188,6 +190,9 @@ function Editor({ estate, onDone }) {
         </label>
         <label className="block text-sm font-semibold">Map search text (what Google Maps should look up)
         <input value={f.map_query} onChange={(e) => set("map_query", e.target.value)} placeholder="Karshi, Abuja, Nigeria" className={field} />
+        </label>
+        <label className="block text-sm font-semibold">Video embed URL (Vimeo / YouTube embed link, optional)
+          <input value={f.video_url} onChange={(e) => set("video_url", e.target.value)} placeholder="https://player.vimeo.com/video/..." className={field} />
         </label>
 
         <div>

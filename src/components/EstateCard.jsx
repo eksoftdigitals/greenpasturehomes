@@ -1,12 +1,15 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Eye, MapPin, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Eye, Heart, MapPin, ShieldCheck } from "lucide-react";
 import { useModals } from "./ModalContext.jsx";
+import { useFavorites } from "./FavoritesContext.jsx";
 import useHero from "../hooks/useHero.js";
 import { estateImageUrl } from "../lib/supabase.js";
 
 export default function EstateCard({ e }) {
   const { openQuickView } = useModals();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const saved = isFavorite(e.slug);
   const fallbackImg = useHero(e.slug);
   const img = estateImageUrl(e.cover_path) ?? fallbackImg;
 
@@ -36,9 +39,25 @@ export default function EstateCard({ e }) {
           <span className="rounded-full bg-o px-3 py-1 text-xs font-bold text-white shadow-sm">
             {e.kind === "plot" ? "Plots" : "Ready units"}
           </span>
-          <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-mint backdrop-blur-sm">
-            {e.state}
-          </span>
+          <div className="flex items-center gap-1.5">
+            <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-mint backdrop-blur-sm">
+              {e.state}
+            </span>
+            <button
+              type="button"
+              onClick={(ev) => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                toggleFavorite(e.slug);
+              }}
+              aria-label={saved ? `Remove ${e.name} from shortlist` : `Save ${e.name} to shortlist`}
+              className={`flex h-7 w-7 items-center justify-center rounded-full backdrop-blur-sm transition ${
+                saved ? "bg-white text-o shadow-sm" : "bg-white/20 text-white hover:bg-white/35"
+              }`}
+            >
+              <Heart size={14} className={saved ? "fill-o text-o" : ""} />
+            </button>
+          </div>
         </div>
 
         <div className="relative">

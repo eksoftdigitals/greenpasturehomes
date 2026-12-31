@@ -1,11 +1,16 @@
 import { Quote } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { FadeUp, StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { VALUES, LEADERS } from "../data/site.js";
 
 export default function About() {
   return (
     <>
+      <SeoHead
+        title="About Us"
+        description="Learn about Greenpasture Homes—CAC & REDAN registered real estate developer in Abuja and Ogun State since 2013."
+      />
       <PageHead badge="Since 2013" title="About Greenpasture Homes" hero="about">
         Building with Purpose. Delivering with Integrity.
       </PageHead>

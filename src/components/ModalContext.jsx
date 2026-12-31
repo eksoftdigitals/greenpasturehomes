@@ -1,4 +1,5 @@
 import { createContext, useContext, useState } from "react";
+import { trackEvent } from "../lib/analytics.js";
 
 const ModalContext = createContext(null);
 
@@ -14,6 +15,7 @@ export function ModalProvider({ children }) {
     setCalculatorOpen(false);
     setInspectionEstate(estateSlug || "");
     setInspectionOpen(true);
+    trackEvent("book_inspection_open", { estate: estateSlug || "general" });
   };
 
   const closeInspection = () => setInspectionOpen(false);
@@ -31,6 +33,7 @@ export function ModalProvider({ children }) {
     setQuickViewEstate(null);
     setCalculatorEstate(estate);
     setCalculatorOpen(true);
+    trackEvent("calculator_open", { estate: estate?.slug || "general" });
   };
 
   const closeCalculator = () => setCalculatorOpen(false);

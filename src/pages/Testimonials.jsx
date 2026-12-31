@@ -1,11 +1,16 @@
 import { Quote } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { TESTIMONIALS } from "../data/site.js";
 
 export default function Testimonials() {
   return (
     <>
+      <SeoHead
+        title="Client Testimonials"
+        description="Read stories from homeowners and diaspora investors who bought land and homes with Greenpasture Homes."
+      />
       <PageHead badge="Client Stories" title="Client testimonials" hero="testimonials">
         For more than ten years, we have helped clients buy land and homes with confidence.
       </PageHead>

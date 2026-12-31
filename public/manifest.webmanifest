@@ -1,0 +1,25 @@
+{
+  "name": "Greenpasture Homes",
+  "short_name": "Greenpasture",
+  "description": "Affordable land, housing estates and property investment in Abuja and Ogun State, with flexible payment plans.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b3b27",
+  "background_color": "#f6f9f4",
+  "icons": [
+    {
+      "src": "/greenpasture_icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/greenpasture_icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

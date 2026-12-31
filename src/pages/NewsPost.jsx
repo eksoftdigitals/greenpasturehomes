@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { supabase, blogImageUrl } from "../lib/supabase.js";
 
 export const md = {
@@ -41,8 +42,29 @@ export default function NewsPost() {
     );
 
   const cover = blogImageUrl(post.cover_path);
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt || post.title,
+    datePublished: post.published_at,
+    ...(cover ? { image: cover } : {}),
+    publisher: {
+      "@type": "Organization",
+      name: "Greenpasture Homes",
+      logo: { "@type": "ImageObject", url: "https://greenpasturehomes.com/logo.png" },
+    },
+  };
+
   return (
     <>
+      <SeoHead
+        title={post.title}
+        description={post.excerpt || post.title}
+        type="article"
+        image={cover || undefined}
+        jsonLd={articleLd}
+      />
       <PageHead title={post.title} hero="news">
         {new Date(post.published_at).toLocaleDateString("en-NG", { year: "numeric", month: "long", day: "numeric" })}
       </PageHead>

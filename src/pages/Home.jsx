@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Calculator, Calendar, Check, ChevronDown, Compass, MapPin, Quote, ShieldCheck, Sparkles, Wallet } from "lucide-react";
+import { ArrowRight, Calculator, Calendar, Check, ChevronDown, Compass, FileCheck2, Globe2, MapPin, Quote, ShieldCheck, Sparkles, Video, Wallet } from "lucide-react";
 import EstateCard from "../components/EstateCard.jsx";
 import FloatingShapes from "../components/FloatingShapes.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { AnimatedCounter, FadeUp, StaggerGrid, StaggerItem } from "../components/Motion.jsx";
 import { PaymentCalculatorWidget } from "../components/PaymentCalculatorModal.jsx";
 import { useModals } from "../components/ModalContext.jsx";
@@ -30,8 +31,19 @@ export default function Home() {
   const stateCount = new Set(ESTATES.map((e) => e.state)).size;
   const hero = useHero("home");
 
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
   return (
     <>
+      <SeoHead jsonLd={faqLd} />
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-linear-to-br from-[#062216] via-g to-g2 px-5 py-20 text-white md:py-28">
         {hero && (
@@ -369,6 +381,51 @@ export default function Home() {
               </div>
             </div>
           </FadeUp>
+        </div>
+      </section>
+
+      {/* Diaspora Investing */}
+      <section className="border-y border-line bg-sage/65 px-5 py-20">
+        <div className="mx-auto max-w-6xl">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <FadeUp className="lg:col-span-5">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-mint px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-g">
+                <Globe2 size={14} /> Diaspora Investors
+              </span>
+              <h2 className="mt-3 text-3xl text-g md:text-4xl">
+                Investing from the UK, US, Europe, or anywhere?
+              </h2>
+              <p className="mt-3 text-mut">
+                We make buying land and homes in Nigeria effortless and transparent from abroad—no guesswork, no hidden fees.
+              </p>
+              <button
+                type="button"
+                onClick={() => openInspection()}
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-g px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-g2"
+              >
+                <Video size={17} /> Book a live virtual tour
+              </button>
+            </FadeUp>
+
+            <StaggerGrid className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {[
+                { icon: Video, title: "Live video inspections", desc: "Walk the estate in real time via WhatsApp or Zoom with our site engineers." },
+                { icon: FileCheck2, title: "Digital title verification", desc: "Review CofO, RofO, and FCDA approvals before making any commitment." },
+                { icon: Wallet, title: "Structured milestones", desc: "Spread payments over 3 to 18 months with official receipts at every step." },
+                { icon: ShieldCheck, title: "Proxy or direct allocation", desc: "Authorise a trusted representative or receive digital allocation updates." },
+              ].map(({ icon: Icon, title, desc }) => (
+                <StaggerItem key={title}>
+                  <div className="h-full rounded-2xl bg-white p-5 ring-1 ring-line transition hover:-translate-y-1 hover:shadow-md">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint text-g2">
+                      <Icon size={20} />
+                    </div>
+                    <h3 className="mt-3 text-lg text-g">{title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-mut">{desc}</p>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGrid>
+          </div>
         </div>
       </section>
 

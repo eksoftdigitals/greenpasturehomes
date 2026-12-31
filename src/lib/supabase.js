@@ -20,6 +20,16 @@ export async function saveEnquiry(payload) {
   }
 }
 
+export async function saveSubscriber(payload) {
+  if (!supabase) return { ok: false, skipped: true };
+  try {
+    const { error } = await supabase.from("subscribers").insert([payload]);
+    return { ok: !error, error };
+  } catch (err) {
+    return { ok: false, error: err };
+  }
+}
+
 let heroCache;
 export function loadHeroes() {
   if (!supabase) return Promise.resolve({});

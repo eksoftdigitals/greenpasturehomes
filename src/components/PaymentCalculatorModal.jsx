@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calculator, MessageCircle, X } from "lucide-react";
 import useEstates from "../hooks/useEstates.js";
-import { PHONE_RAW } from "../data/site.js";
+import { openWhatsApp } from "../lib/whatsapp.js";
+import { trackEvent } from "../lib/analytics.js";
 import { useModals } from "./ModalContext.jsx";
 
 const parsePrice = (str) => {
@@ -40,7 +41,13 @@ export function PaymentCalculatorWidget({ initialEstate = null }) {
   const sendPlan = () => {
     const planLabel = months === 0 ? "Outright payment" : `${depositPct}% deposit + ${months} monthly installments`;
     const msg = `Payment plan inquiry\nEstate: ${estate.name} (${estate.location})\nOption: ${option.size ? option.size + " — " : ""}${option.type} (${option.price})\nPlan: ${planLabel}\nInitial deposit: ${formatNaira(deposit)}\nMonthly payment: ${months > 0 ? formatNaira(monthly) : "N/A (Outright)"}`;
-    window.open(`https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    trackEvent("payment_plan_whatsapp", {
+      estate: estate.slug,
+      option: option.size || option.type,
+      months,
+      deposit_pct: depositPct,
+    });
+    openWhatsApp(msg, { source: "payment_calculator", estate: estate.slug });
   };
 
   return (

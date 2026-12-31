@@ -3,10 +3,11 @@ import { useLocation, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import PageHead from "../components/PageHead.jsx";
+import SeoHead from "../components/SeoHead.jsx";
 import { FadeUp } from "../components/Motion.jsx";
 import useEstates from "../hooks/useEstates.js";
 import { PHONE, PHONE_RAW, EMAIL, HEAD_OFFICE, BRANCH_OFFICE } from "../data/site.js";
-import { saveEnquiry } from "../lib/supabase.js";
+import { submitEnquiry } from "../lib/whatsapp.js";
 
 const TIMES = ["9:00am", "10:00am", "11:00am", "12:00pm", "1:00pm", "2:00pm", "3:00pm", "4:00pm"];
 const SOURCES = ["Online search", "Social media", "Family or friend referral", "Other"];
@@ -55,17 +56,19 @@ export default function Contact() {
     if (d.preferredDate) lines.push(`Preferred Date: ${d.preferredDate}`);
     lines.push(`Message: ${d.message || "None"}`);
     const body = lines.join("\n");
-    saveEnquiry({
-      kind: "contact",
-      name: d.name,
-      email: d.email,
-      phone: d.phone || "",
-      reason: d.reason,
-      estate: d.estate || "",
-      preferred_date: d.preferredDate || null,
-      message: d.message || "",
+    submitEnquiry({
+      message: body,
+      payload: {
+        kind: "contact",
+        name: d.name,
+        email: d.email,
+        phone: d.phone || "",
+        reason: d.reason,
+        estate: d.estate || "",
+        preferred_date: d.preferredDate || null,
+        message: d.message || "",
+      },
     });
-    window.open(`https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(body)}`, "_blank", "noopener");
     setSent(true);
   };
 
@@ -73,19 +76,21 @@ export default function Contact() {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(ev.target));
     const msg = `Site inspection request\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nEstate: ${d.estate}\nVisitors: ${d.visitors}\nDate: ${d.date} at ${d.time}\nHeard about us: ${d.source}\nNotes: ${d.notes || "None"}`;
-    saveEnquiry({
-      kind: "inspection",
-      name: d.name,
-      email: d.email,
-      phone: d.phone,
-      estate: d.estate,
-      visitors: Number(d.visitors || 1),
-      preferred_date: d.date,
-      preferred_time: d.time,
-      source: d.source,
-      message: d.notes || "",
+    submitEnquiry({
+      message: msg,
+      payload: {
+        kind: "inspection",
+        name: d.name,
+        email: d.email,
+        phone: d.phone,
+        estate: d.estate,
+        visitors: Number(d.visitors || 1),
+        preferred_date: d.date,
+        preferred_time: d.time,
+        source: d.source,
+        message: d.notes || "",
+      },
     });
-    window.open(`https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     setSent(true);
   };
 
@@ -93,6 +98,10 @@ export default function Contact() {
 
   return (
     <>
+      <SeoHead
+        title={mode === "inspection" ? "Book a Site Inspection" : "Contact Us"}
+        description="Contact Greenpasture Homes or schedule a physical or virtual site inspection for our Abuja and Ogun State estates."
+      />
       <PageHead
         badge={mode === "inspection" ? "Visit Us" : "Get in Touch"}
         title={mode === "inspection" ? "Book a site inspection" : "Contact Greenpasture Homes"}

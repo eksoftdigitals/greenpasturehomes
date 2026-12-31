@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, CheckCircle2, Sparkles, Video, MapPin, X } from "lucide-react";
 import useEstates from "../hooks/useEstates.js";
-import { EMAIL, PHONE_RAW } from "../data/site.js";
-import { saveEnquiry } from "../lib/supabase.js";
+import { EMAIL } from "../data/site.js";
+import { submitEnquiry } from "../lib/whatsapp.js";
 import { useModals } from "./ModalContext.jsx";
 
 const TIMES = ["9:00am", "10:00am", "11:00am", "12:00pm", "1:00pm", "2:00pm", "3:00pm", "4:00pm"];
@@ -38,18 +38,20 @@ export default function InspectionModal() {
     ev.preventDefault();
     const d = Object.fromEntries(new FormData(ev.target));
     const msg = `Site inspection request (${visitMode})\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nEstate: ${d.estate}\nDate: ${d.date} at ${d.time}\nNotes: ${d.notes || "None"}`;
-    saveEnquiry({
-      kind: "inspection_modal",
-      visit_mode: visitMode,
-      name: d.name,
-      phone: d.phone,
-      email: d.email,
-      estate: d.estate,
-      preferred_date: d.date,
-      preferred_time: d.time,
-      message: d.notes || "",
+    submitEnquiry({
+      message: msg,
+      payload: {
+        kind: "inspection_modal",
+        visit_mode: visitMode,
+        name: d.name,
+        phone: d.phone,
+        email: d.email,
+        estate: d.estate,
+        preferred_date: d.date,
+        preferred_time: d.time,
+        message: d.notes || "",
+      },
     });
-    window.open(`https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     setSent(true);
   };
 
